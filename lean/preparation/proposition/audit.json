@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 there is one single-element cycle. If a cycle has length n, its n−1 further entries fill the scan exactly. The concatenated word always has n entries on permutation inputs, so the lookup default is unreachable there.",
+      "clause": "fundamental-bijection",
+      "conclusion": "The increasing order of List.finRange orders the retained maxima. Concatenating their disjoint cycles gives the paper's parenthesis-free word, a permutation again. Induction on k gives the same successive images under iteration.",
+      "definitions": "Relabel j in Fin n by j+1. The orbit list begins at a, follows successive images and stops before the first repeated a. Exactly the largest element of each cycle passes the comparison with every entry.",
+      "dependencies": "The correspondence uses Function.iterate, ordered finite indices, and list operations. Disjoint cycles partition a finite permutation's domain, which establishes that every repeated application remains within that domain.",
+      "hypotheses": "An injective endofunction of the finite set Fin n is a permutation. Its orbit through a is periodic from a and makes its first return within n steps.",
+      "nonvacuity": "Every positive size admits the identity permutation. The cycle rule also has a nontrivial image at n=3, where the cyclic word 231 is sent to 312.",
+      "quantifiers": "For each positive size n and every input permutation, the definition scans the n elements and iterates the permutation from each starting element.",
+      "scope_and_credit": "Archer and Laudone specify standard cycle form and the fundamental bijection in §2, p. 2. The audit uses that convention for all iterates in their Conjecture 5.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For sizes one and two, there is no increasing triple. At size three the only possible index triple uses every position and detects the one-line pattern itself.",
+      "clause": "pattern-avoidance",
+      "conclusion": "The three comparisons determine the entire relative order of a distinct triple. Negating the existence of such a triple yields classical pattern avoidance in the original one-line permutation.",
+      "definitions": "The three equivalences compare the pairs of entries at positions (a,b), (a,c), and (b,c) with the corresponding pairs of the pattern's entries at positions 0, 1, and 2.",
+      "dependencies": "The predicate uses decidable order and quantification over finite indices. Relabeling indices and values by adding one preserves all strict comparisons.",
+      "hypotheses": "The counting predicate restricts p to injective functions, so the selected values are distinct. Sigma is an equivalence on Fin 3, so its comparison data also describe a strict total order.",
+      "nonvacuity": "At size three the word 321 contains the descending pattern, and the other five words avoid it. Thus the predicate both accepts and rejects permutations.",
+      "quantifiers": "The containment witness ranges over every triple a<b<c in Fin n, and sigma ranges over all permutations of Fin 3 in the target.",
+      "scope_and_credit": "The definition is the classical subsequence avoidance of §2, p. 2. Section 5 applies it to the permutation being counted, and §4 separately studies avoidance through all initial iterates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes one and two remain in the count and automatically satisfy the avoidance filter. A fixed permutation is counted whenever the iterate returns to it, including returns at a multiple of its smallest period.",
+      "clause": "fixed-avoider-count",
+      "conclusion": "The filter is in bijection with the set F_n^k(sigma) defined on p. 15 under order-preserving relabeling. Function equality gives the paper's fixed-by-k condition at all positions.",
+      "definitions": "The three filters are injectivity, avoidance of sigma in p, and equality of the entire k-fold image with p. Taking the cardinality counts each qualifying permutation once.",
+      "dependencies": "Finite function enumeration, decidable injectivity and avoidance, function equality, and finite-set cardinality suffice. The permutation property of the image justifies repeated use of the cycle rule.",
+      "hypotheses": "At every occurrence in Conjecture 5.10, n is positive and each iterate count is positive. An injective endofunction is bijective because its domain and codomain are the same finite set.",
+      "nonvacuity": "The three fixed avoiders of 321 for k=1 at size three are 123, 132 and 213. For k=3 all five 321-avoiders return, so the definition distinguishes the two iterate counts.",
+      "quantifiers": "For each n, iterate count k and pattern sigma, the finset enumerates each endofunction of Fin n exactly once. The target queries k=i, 1, 3*i and 3.",
+      "scope_and_credit": "Section 5, p. 15 credits Archer and Laudone for this fixed-avoider count. TrureTuring's pinned ThetaCube result computes a related series for two patterns at the single iterate k=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source includes i=1, giving two reflexive equalities, and includes n=1 and n=2, where patterns of length three cannot occur. Zero values for i and n are excluded by their respective guards.",
+      "clause": "universal-biconditional",
+      "conclusion": "The proposition is the pointwise biconditional between f_n^i(sigma)=f_n^1(sigma) and f_n^(3i)(sigma)=f_n^3(sigma). Lean preserves both implications with its iff connective.",
+      "definitions": "Each equality fixes the same size n and pattern sigma. Function iteration uses natural exponents, and the PDF puts 3 and i at the same superscript level, giving the product 3*i.",
+      "dependencies": "The conclusion uses the finite count together with natural multiplication, equality and propositional equivalence. It assumes no previously established count identities or restricted orbit lengths.",
+      "hypotheses": "The lower bounds on i and n are the only numerical premises. The pattern ranges freely, and the comparison is within each chosen size and pattern.",
+      "nonvacuity": "For i=n=3 and sigma=321 the input satisfies both guards. The counts at 1, 3 and 9 are 3, 5 and 5, hence the right equality holds and the left equality fails.",
+      "quantifiers": "The target takes arbitrary natural i and n with 1 ≤ i and 1 ≤ n and universally quantifies over Equiv.Perm (Fin 3), representing precisely the six elements of S_3.",
+      "scope_and_credit": "Kassie Archer and Robert P. Laudone posed this exact claim in arXiv:2407.06338v1, §5, Conjecture 5.10, p. 19. The local Lean counterexample has independent proof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75c8e634cf0998b72199c722c70db0d041c40c4b1dc48ea69caa089fe0434ee7",
+  "repository": "lean4human/L4H-20261209-052301-1EC7-ArcherLaudoneConjecture510TripleIterate",
+  "reviewer_operation": "site-review-9-smZ0VAk_3NYm_xq25x7YPGfqTlCujlCWe_U2fBUM0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the cycle-word map and its validity on permutations, the classical pattern test, the fixed-avoider cardinality, and all quantifiers and both directions of the conjecture. Relabeling Fin n by adding one preserves the ordered labels and transports the cycle word and pattern comparisons. The count filters only the starting permutation for avoidance and tests return at the stated iterate. The frozen target includes every positive i and n and every pattern in S₃, including the smallest permitted sizes.",
+  "source_digest": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b",
+  "target_id": "proposition"
+}

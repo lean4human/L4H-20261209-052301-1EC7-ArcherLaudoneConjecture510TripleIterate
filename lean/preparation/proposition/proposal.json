@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. Define the fundamental bijection $\\theta:S_n\\to S_n$ by writing each cycle of $\\pi$ starting at its largest element, ordering the cycles by increasing largest element, and erasing the parentheses to obtain the one-line word for $\\theta(\\pi)$.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "def archerLaudoneCycleFrom {n : ℕ} (p : Fin n → Fin n) (a : Fin n) : List (Fin n) :=\n  a :: ((List.range (n - 1)).map fun j => (p^[j + 1]) a).takeWhile (· != a)\n\n/-- Concatenate the cycles, each starting at its maximum, in increasing order of\ntheir maxima. On a permutation the resulting word has length `n`. -/\ndef archerLaudoneTheta {n : ℕ} (p : Fin n → Fin n) : Fin n → Fin n :=\n  let maxima := (List.finRange n).filter fun a =>\n    (archerLaudoneCycleFrom p a).all fun b => decide (b ≤ a)\n  let word := maxima.flatMap (archerLaudoneCycleFrom p)\n  fun j => word[j.val]?.getD j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\sigma\\in S_3$, a permutation $\\pi$ avoids $\\sigma$ if it has no subsequence $\\pi(a),\\pi(b),\\pi(c)$ with $a<b<c$ whose relative order is the same as that of $\\sigma(1),\\sigma(2),\\sigma(3)$.",
+      "id": "pattern-avoidance",
+      "lean_fragment": "def archerLaudoneAvoids {n : ℕ} (σ : Equiv.Perm (Fin 3)) (p : Fin n → Fin n) : Prop :=\n  ¬ ∃ a b c : Fin n, a < b ∧ b < c ∧\n    (p a < p b ↔ σ 0 < σ 1) ∧\n    (p a < p c ↔ σ 0 < σ 2) ∧\n    (p b < p c ↔ σ 1 < σ 2)\n\ninstance {n : ℕ} (σ : Equiv.Perm (Fin 3)) (p : Fin n → Fin n) :\n    Decidable (archerLaudoneAvoids σ p) := by\n  unfold archerLaudoneAvoids\n  infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ is the $k$-fold iterate under composition.",
+      "id": "fixed-avoider-count",
+      "lean_fragment": "def archerLaudoneFixedAvoiderCount (n k : ℕ) (σ : Equiv.Perm (Fin 3)) : ℕ :=\n  (Finset.univ.filter fun p : Fin n → Fin n =>\n    Function.Injective p ∧ archerLaudoneAvoids σ p ∧ (archerLaudoneTheta^[k]) p = p).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Archer and Laudone conjectured that for every $i\\ge 1$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$\nf_n^i(\\sigma)=f_n^1(\\sigma)\n\\quad\\Longleftrightarrow\\quad\nf_n^{3i}(\\sigma)=f_n^3(\\sigma).\n$$",
+      "id": "universal-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ i n : ℕ, 1 ≤ i → 1 ≤ n → ∀ σ : Equiv.Perm (Fin 3),\n    archerLaudoneFixedAvoiderCount n i σ = archerLaudoneFixedAvoiderCount n 1 σ ↔\n    archerLaudoneFixedAvoiderCount n (3 * i) σ = archerLaudoneFixedAvoiderCount n 3 σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75e6e2f0355da303fdcdf96fbe9218008d91fd77",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 5.10 compares the count at i with the count at 1 and the count at 3i with the count at 3. The claim requires these equalities to agree for each positive size and each pattern in S₃.",
+      "credit": "Kassie Archer and Robert P. Laudone posed Conjecture 5.10 in arXiv:2407.06338v1 (8 July 2024), §5, p. 19. The accompanying Lean counterexample is an independent contribution.",
+      "motivation": "A permutation contributes to a fixed-avoider count when it avoids the pattern and its period under the fundamental bijection divides the iterate index.",
+      "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. Define the fundamental bijection $\\theta:S_n\\to S_n$ by writing each cycle of $\\pi$ starting at its largest element, ordering the cycles by increasing largest element, and erasing the parentheses to obtain the one-line word for $\\theta(\\pi)$.\n\nFor $\\sigma\\in S_3$, a permutation $\\pi$ avoids $\\sigma$ if it has no subsequence $\\pi(a),\\pi(b),\\pi(c)$ with $a<b<c$ whose relative order is the same as that of $\\sigma(1),\\sigma(2),\\sigma(3)$. Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ is the $k$-fold iterate under composition.\n\nArcher and Laudone conjectured that for every $i\\ge 1$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$\nf_n^i(\\sigma)=f_n^1(\\sigma)\n\\quad\\Longleftrightarrow\\quad\nf_n^{3i}(\\sigma)=f_n^3(\\sigma).\n$$",
+      "title": "Archer–Laudone Conjecture 5.10 on Fixed Avoider Counts under the Fundamental Bijection"
+    },
+    "zh": {
+      "contribution": "猜想 5.10 比较迭代次数 i 与 1 所得的计数，以及 3i 与 3 所得的计数，断言对每个正整数规模及三元模式，两组等式同时成立或同时不成立。",
+      "credit": "Kassie Archer 和 Robert P. Laudone 在 2024 年 7 月 8 日的预印本 arXiv:2407.06338v1 第 5 节第 19 页提出猜想 5.10。随附的 Lean 反例是独立贡献。",
+      "motivation": "置换避免指定模式，且它在基本双射作用下的最小周期整除迭代次数时，才计入相应的不动点计数。",
+      "statement": "令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的置换集合。将 $\\pi$ 的每个循环从其最大元素开始书写，按各循环最大元素递增的顺序排列，再去掉括号，便得到基本双射 $\\theta:S_n\\to S_n$ 的像 $\\theta(\\pi)$ 的单行表示。\n\n对 $\\sigma\\in S_3$，若 $\\pi$ 没有下标 $a<b<c$ 使得子序列 $\\pi(a),\\pi(b),\\pi(c)$ 的相对大小顺序与 $\\sigma(1),\\sigma(2),\\sigma(3)$ 相同，就称 $\\pi$ 避免模式 $\\sigma$。记 $f_n^k(\\sigma)$ 为避免 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的 $\\pi\\in S_n$ 的个数，其中 $\\theta^k$ 表示将 $\\theta$ 复合迭代 $k$ 次。\n\nArcher 与 Laudone 猜想，对每个 $i\\ge 1$、每个 $n\\ge 1$ 以及每个 $\\sigma\\in S_3$，都有\n$$\nf_n^i(\\sigma)=f_n^1(\\sigma)\n\\quad\\Longleftrightarrow\\quad\nf_n^{3i}(\\sigma)=f_n^3(\\sigma).\n$$",
+      "title": "基本双射迭代中的模式避免不动点计数（Archer–Laudone 猜想 5.10）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-052301-1EC7-ArcherLaudoneConjecture510TripleIterate",
+  "review_scope": {
+    "boundary_cases": "Size one has a single permutation and size two has no triple of indices. The equality tests are defined also when i=1. On a cycle of size n the scan uses n−1 further steps and still records every entry.",
+    "correspondence": {
+      "conclusion": "For each i, n and sigma in the stated domains, equality of the counts at i and 1 is equivalent to equality of the counts at 3i and 3, with 3i the product.",
+      "correspondence": "The order-preserving relabeling j ↦ j+1 identifies Fin n with [n] and injective finite endofunctions with permutations. The orbit scan computes the standard cycle word and preserves permutations. The three pairwise comparisons recover the pattern predicate, and the filtered cardinal gives the required count. The guards and iff then recover the complete conjecture at each triple.",
+      "definitions": "The fundamental bijection concatenates cycles started at their maxima in increasing order of those maxima. Classical avoidance compares relative order at increasing positions. A fixed avoider avoids in its starting word and returns after k iterations.",
+      "hypotheses": "Both i and n are positive integers. Sigma is any permutation of three letters. Permutations counted at size n act on the linearly ordered labels from 1 through n.",
+      "reviewer": "site-review-9-smZ0VAk_3NYm_xq25x7YPGfqTlCujlCWe_U2fBUM0",
+      "scope": "The whole of Conjecture 5.10 is included with all six patterns and both implications. The series in 5.6, eventual constancy in 5.7, sequence classification in 5.8, powers of two in 5.9, and unrestricted counts in §6 have distinct scopes.",
+      "source_statement": "Archer and Laudone, arXiv:2407.06338v1, §5, Conjecture 5.10, p. 19. The definitions are in §2, p. 2 and §5, p. 15."
+    },
+    "dependencies": "The frozen Lean target imports finite-function enumeration, finite-index reversal and function iteration from Mathlib. The solution uses the target and Lean's kernel-checked finite decisions. The paper supplies the cycle, pattern and fixed-avoider definitions.",
+    "domains": "The indices i and n are natural numbers guarded by positivity. Fin n labels each permutation of size n, and Equiv.Perm (Fin 3) labels each pattern.",
+    "nonvacuity": "The admissible triple i=n=3, sigma=321 gives fixed-avoider counts 3, 5 and 5 at iterates 1, 3 and 9. It satisfies the right equality and falsifies the left equality.",
+    "preparer": "site-publication-75e6e2f0355da303fdcdf96fbe9218008d91fd77",
+    "reviewer": "site-review-9-smZ0VAk_3NYm_xq25x7YPGfqTlCujlCWe_U2fBUM0",
+    "source_sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b",
+    "target_digest": "977640f19c1078ffdda16c003a362e27ef710e37f82dc0587d25b05226a0abbe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "arXiv:2407.06338v1, §5, Conjecture 5.10, printed p. 19. Definitions are in §2, p. 2 and at the start of §5, p. 15.",
+    "path": "README.md",
+    "prior_credit": "Archer and Laudone posed the conjecture in the cited preprint. The accompanying independent Lean disproof evaluates the three fixed-avoider counts for i = n = 3 and σ = 321. TrureTuring's related third-iterate generating-function result addresses Conjecture 5.6 for the patterns 231 and 312.",
+    "revision": "75e6e2f0355da303fdcdf96fbe9218008d91fd77",
+    "sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b"
+  },
+  "source_digest": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b",
+  "sources": {
+    "README.md": {
+      "sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fin.Rev\nimport Mathlib.Logic.Function.Iterate\n\n/-- Read the cycle of `a` from `a` up to the first return. A permutation on\n`Fin n` needs at most `n - 1` further entries. -/\ndef archerLaudoneCycleFrom {n : ℕ} (p : Fin n → Fin n) (a : Fin n) : List (Fin n) :=\n  a :: ((List.range (n - 1)).map fun j => (p^[j + 1]) a).takeWhile (· != a)\n\n/-- Concatenate the cycles, each starting at its maximum, in increasing order of\ntheir maxima. On a permutation the resulting word has length `n`. -/\ndef archerLaudoneTheta {n : ℕ} (p : Fin n → Fin n) : Fin n → Fin n :=\n  let maxima := (List.finRange n).filter fun a =>\n    (archerLaudoneCycleFrom p a).all fun b => decide (b ≤ a)\n  let word := maxima.flatMap (archerLaudoneCycleFrom p)\n  fun j => word[j.val]?.getD j\n\n/-- Classical avoidance of a length-three pattern in the one-line word. -/\ndef archerLaudoneAvoids {n : ℕ} (σ : Equiv.Perm (Fin 3)) (p : Fin n → Fin n) : Prop :=\n  ¬ ∃ a b c : Fin n, a < b ∧ b < c ∧\n    (p a < p b ↔ σ 0 < σ 1) ∧\n    (p a < p c ↔ σ 0 < σ 2) ∧\n    (p b < p c ↔ σ 1 < σ 2)\n\ninstance {n : ℕ} (σ : Equiv.Perm (Fin 3)) (p : Fin n → Fin n) :\n    Decidable (archerLaudoneAvoids σ p) := by\n  unfold archerLaudoneAvoids\n  infer_instance\n\n/-- The number of length-`n` permutations that avoid `σ` and are fixed by\n`k` iterations of the fundamental bijection. An injective endofunction of\n`Fin n` represents a permutation. -/\ndef archerLaudoneFixedAvoiderCount (n k : ℕ) (σ : Equiv.Perm (Fin 3)) : ℕ :=\n  (Finset.univ.filter fun p : Fin n → Fin n =>\n    Function.Injective p ∧ archerLaudoneAvoids σ p ∧ (archerLaudoneTheta^[k]) p = p).card\n\n/-- Archer and Laudone, arXiv:2407.06338v1, Conjecture 5.10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i n : ℕ, 1 ≤ i → 1 ≤ n → ∀ σ : Equiv.Perm (Fin 3),\n    archerLaudoneFixedAvoiderCount n i σ = archerLaudoneFixedAvoiderCount n 1 σ ↔\n    archerLaudoneFixedAvoiderCount n (3 * i) σ = archerLaudoneFixedAvoiderCount n 3 σ\n",
+    "state": "preparing",
+    "target_digest": "977640f19c1078ffdda16c003a362e27ef710e37f82dc0587d25b05226a0abbe"
+  },
+  "target_id": "proposition"
+}
