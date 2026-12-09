@@ -24,6 +24,30 @@
           "value": "这一比较考察基本双射下避免指定模式的置换的轨道长度，如何决定各次迭代的不动点计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one has a single permutation and size two has no triple of indices. The equality tests are defined also when i=1. On a cycle of size n the scan uses n−1 further steps and still records every entry.",
+        "correspondence": {
+          "conclusion": "For each i, n and sigma in the stated domains, equality of the counts at i and 1 is equivalent to equality of the counts at 3i and 3, with 3i the product.",
+          "correspondence": "The order-preserving relabeling j ↦ j+1 identifies Fin n with [n] and injective finite endofunctions with permutations. The orbit scan computes the standard cycle word and preserves permutations. The three pairwise comparisons recover the pattern predicate, and the filtered cardinal gives the required count. The guards and iff then recover the complete conjecture at each triple.",
+          "definitions": "The fundamental bijection concatenates cycles started at their maxima in increasing order of those maxima. Classical avoidance compares relative order at increasing positions. A fixed avoider avoids in its starting word and returns after k iterations.",
+          "hypotheses": "Both i and n are positive integers. Sigma is any permutation of three letters. Permutations counted at size n act on the linearly ordered labels from 1 through n.",
+          "reviewer": "site-review-9-smZ0VAk_3NYm_xq25x7YPGfqTlCujlCWe_U2fBUM0",
+          "scope": "The whole of Conjecture 5.10 is included with all six patterns and both implications. The series in 5.6, eventual constancy in 5.7, sequence classification in 5.8, powers of two in 5.9, and unrestricted counts in §6 have distinct scopes.",
+          "source_statement": "Archer and Laudone, arXiv:2407.06338v1, §5, Conjecture 5.10, p. 19. The definitions are in §2, p. 2 and §5, p. 15."
+        },
+        "dependencies": "The frozen Lean target imports finite-function enumeration, finite-index reversal and function iteration from Mathlib. The solution uses the target and Lean's kernel-checked finite decisions. The paper supplies the cycle, pattern and fixed-avoider definitions.",
+        "domains": "The indices i and n are natural numbers guarded by positivity. Fin n labels each permutation of size n, and Equiv.Perm (Fin 3) labels each pattern.",
+        "evidence": {
+          "audit_sha256": "5cb024c40237e412bceabf2793aa7acc1305b43641e3451b79c4204478aeb8c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75c8e634cf0998b72199c722c70db0d041c40c4b1dc48ea69caa089fe0434ee7"
+        },
+        "nonvacuity": "The admissible triple i=n=3, sigma=321 gives fixed-avoider counts 3, 5 and 5 at iterates 1, 3 and 9. It satisfies the right equality and falsifies the left equality.",
+        "preparer": "site-publication-75e6e2f0355da303fdcdf96fbe9218008d91fd77",
+        "reviewer": "site-review-9-smZ0VAk_3NYm_xq25x7YPGfqTlCujlCWe_U2fBUM0",
+        "source_sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b",
+        "target_digest": "977640f19c1078ffdda16c003a362e27ef710e37f82dc0587d25b05226a0abbe"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "75e6e2f0355da303fdcdf96fbe9218008d91fd77",
         "sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "977640f19c1078ffdda16c003a362e27ef710e37f82dc0587d25b05226a0abbe"
     }
   }
