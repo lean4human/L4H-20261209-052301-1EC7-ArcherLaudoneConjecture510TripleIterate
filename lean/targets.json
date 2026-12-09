@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052301-1EC7-ArcherLaudoneConjecture510TripleIterate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. Define the fundamental bijection $\\theta:S_n\\to S_n$ by writing each cycle of $\\pi$ starting at its largest element, ordering the cycles by increasing largest element, and erasing the parentheses to obtain the one-line word for $\\theta(\\pi)$.\n\nFor $\\sigma\\in S_3$, a permutation $\\pi$ avoids $\\sigma$ if it has no subsequence $\\pi(a),\\pi(b),\\pi(c)$ with $a<b<c$ whose relative order is the same as that of $\\sigma(1),\\sigma(2),\\sigma(3)$. Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ is the $k$-fold iterate under composition.\n\nArcher and Laudone conjectured that for every $i\\ge 1$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$\nf_n^i(\\sigma)=f_n^1(\\sigma)\n\\quad\\Longleftrightarrow\\quad\nf_n^{3i}(\\sigma)=f_n^3(\\sigma).\n$$",
+          "title": "Archer–Laudone Conjecture 5.10 on Fixed Avoider Counts under the Fundamental Bijection",
+          "value": "The comparison probes how the orbit lengths of pattern-avoiding permutations under the fundamental bijection control the fixed-point counts of its iterates."
+        },
+        "zh": {
+          "statement": "令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的置换集合。将 $\\pi$ 的每个循环从其最大元素开始书写，按各循环最大元素递增的顺序排列，再去掉括号，便得到基本双射 $\\theta:S_n\\to S_n$ 的像 $\\theta(\\pi)$ 的单行表示。\n\n对 $\\sigma\\in S_3$，若 $\\pi$ 没有下标 $a<b<c$ 使得子序列 $\\pi(a),\\pi(b),\\pi(c)$ 的相对大小顺序与 $\\sigma(1),\\sigma(2),\\sigma(3)$ 相同，就称 $\\pi$ 避免模式 $\\sigma$。记 $f_n^k(\\sigma)$ 为避免 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的 $\\pi\\in S_n$ 的个数，其中 $\\theta^k$ 表示将 $\\theta$ 复合迭代 $k$ 次。\n\nArcher 与 Laudone 猜想，对每个 $i\\ge 1$、每个 $n\\ge 1$ 以及每个 $\\sigma\\in S_3$，都有\n$$\nf_n^i(\\sigma)=f_n^1(\\sigma)\n\\quad\\Longleftrightarrow\\quad\nf_n^{3i}(\\sigma)=f_n^3(\\sigma).\n$$",
+          "title": "基本双射迭代中的模式避免不动点计数（Archer–Laudone 猜想 5.10）",
+          "value": "这一比较考察基本双射下避免指定模式的置换的轨道长度，如何决定各次迭代的不动点计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "arXiv:2407.06338v1, §5, Conjecture 5.10, printed p. 19. Definitions are in §2, p. 2 and at the start of §5, p. 15.",
+        "path": "README.md",
+        "prior_credit": "Archer and Laudone posed the conjecture in the cited preprint. The accompanying independent Lean disproof evaluates the three fixed-avoider counts for i = n = 3 and σ = 321. TrureTuring's related third-iterate generating-function result addresses Conjecture 5.6 for the patterns 231 and 312.",
+        "revision": "75e6e2f0355da303fdcdf96fbe9218008d91fd77",
+        "sha256": "cbbf3ca2f9ab83c2109ed1fdb73cbbc15e6df2f698f2bf5012a9b56d1ed01b4b"
+      },
+      "state": "preparing",
+      "target_digest": "977640f19c1078ffdda16c003a362e27ef710e37f82dc0587d25b05226a0abbe"
+    }
+  }
 }
